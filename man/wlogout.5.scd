@@ -6,7 +6,7 @@ wlogout - layout file and options
 
 # LAYOUT
 
-wlogout's buttons can consist of up to six values
+wlogout's buttons can consist of up to seven values
 - label
 - action
 - text

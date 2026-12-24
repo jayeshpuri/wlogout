@@ -3,6 +3,7 @@ project(
   'c',
   version: '1.2.2',
   license: 'MIT',
+  meson_version: '>= 0.56.0',
   default_options:
   [
     'c_std=c11',
@@ -30,7 +31,7 @@ sysconfdir = get_option('sysconfdir')
 # Build man pages
 scdoc = dependency('scdoc', native: true, required: get_option('man-pages'))
 if scdoc.found()
-  scdoc_prog = find_program(scdoc.get_pkgconfig_variable('scdoc'), native: true)
+  scdoc_prog = find_program(scdoc.get_variable(pkgconfig: 'scdoc'), native: true)
   sh = find_program('sh', native: true)
   mandir = get_option('mandir')
   man_files = [
@@ -47,7 +48,7 @@ if scdoc.found()
       input: filename,
       output: output,
       command: [
-        sh, '-c', '@0@ < @INPUT@ > @1@'.format(scdoc_prog.path(), output)
+        sh, '-c', '@0@ < @INPUT@ > @1@'.format(scdoc_prog.full_path(), output)
       ],
       install: true,
       install_dir: '@0@/man@1@'.format(mandir, section)
@@ -70,15 +71,18 @@ if get_option('zsh-completions')
   install_data('completions/_wlogout', install_dir: zshdir)
 endif
 
-gtk = dependency('gtk+-wayland-3.0')
-layershell = dependency('gtk-layer-shell-0', required : false)
+layershell = dependency('gtk4-layer-shell-0', required : false)
+gtk = dependency('gtk4-wayland')
 
 if layershell.found()
   add_project_arguments('-DLAYERSHELL=1', language : 'c')
+  if layershell.version().version_compare('>= 1.3.0')
+    add_project_arguments('-DHAVE_RESPECT_CLOSE=1', language : 'c')
+  endif
 endif
 
 install_subdir('assets', install_dir : datadir / 'wlogout')
 install_subdir('icons', install_dir : datadir / 'wlogout')
 install_data(['layout', 'style.css'], install_dir : sysconfdir / 'wlogout')
 
-executable('wlogout', 'main.c', dependencies : [gtk, layershell], install : true)
+executable('wlogout', 'main.c', dependencies : [layershell, gtk], install : true)

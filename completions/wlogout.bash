@@ -17,6 +17,7 @@ _wlogout()
         -r
         -c
         -p
+        -s
         -P
         -n
     )
@@ -35,6 +36,7 @@ _wlogout()
         --column-spacing
         --row-spacing
         --protocol
+        --show-binds
         --no-span
         --primary-monitor
     )
@@ -44,7 +46,7 @@ _wlogout()
             _filedir
             return
             ;;
-        -c|--css)
+        -C|--css)
             _filedir
             return
             ;;

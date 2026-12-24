@@ -14,5 +14,6 @@ _arguments -s \
         '(-T --margin-top)'{-T,--margin-top}'[Set margin for top of buttons]:padding:()' \
         '(-B --margin-bottom)'{-B,--margin-bottom}'[Set margin for bottom of buttons]:padding:()' \
         '(-p --protocol)'{-p,--protocol}'[Use layer-shell or xdg protocol]:protocol:()' \
+        '(-s --show-binds)'{-s,--show-binds}'[Show the keybinds on their corresponding button]' \
         '(-n --no-span)'{-n,--no-span}'[Stops from spanning across multiple monitors]' \
         '(-P --primary-monitor)'{-P,--primary-monitor}'[Set the monitor that buttons appear on]:monitor-number:()'
