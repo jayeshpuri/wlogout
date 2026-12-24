@@ -22,7 +22,7 @@ Custom buttons can be defined and edited in a layout file. The format is as foll
 ```
 Check the default [layout file](layout) for examples, and run `man 5 wlogout` for documentation.
 ### Style
-wlogout can be easily styled through the style.css file. If you would like to style a button, use the label given to it in the layout file, and for other styling, refer to the [GTK Manual](https://developer.gnome.org/gtk3/stable/chap-css-properties.html), which shows all the allowed CSS.
+wlogout can be easily styled through the style.css file. If you would like to style a button, use the label given to it in the layout file, and for other styling, refer to the [GTK Manual](https://docs.gtk.org/gtk4/css-properties.html), which shows all the allowed CSS.
 ## Install
 ### Archlinux
 Arch users can use [wlogout](https://aur.archlinux.org/packages/wlogout/).
@@ -33,10 +33,9 @@ yay -S wlogout
 Install "wlogout" with your distro's package manager.
 ### Compiling from Source
 Install dependencies:
-* GTK+
-* GObject introspection
+* GTK4
 * meson
-* gtk-layer-shell (optional: transperancy)
+* gtk4-layer-shell (optional: transparency)
 * scdoc (optional: man pages)
 * systemd (optional: default buttons)
 
@@ -44,7 +43,7 @@ Run these commands:
 ```
 git clone https://github.com/ArtsyMacaw/wlogout.git
 cd wlogout
-meson build
+meson setup build
 ninja -C build
 sudo ninja -C build install
 ```
